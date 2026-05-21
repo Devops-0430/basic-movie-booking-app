@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NTR Telugu Movie Booking</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#0f172a;
+      color:white;
+    }
+
+    .navbar{
+      background:#111827;
+      padding:20px 60px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:bold;
+      color:#ff4d6d;
+    }
+
+    .hero{
+      height:320px;
+      background:
+      linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)),
+      url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1600&auto=format&fit=crop');
+
+      background-size:cover;
+      background-position:center;
+
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:20px;
+    }
+
+    .hero h1{
+      font-size:52px;
+      margin-bottom:15px;
+    }
+
+    .hero p{
+      color:#ddd;
+      font-size:18px;
+    }
+
+    .movies{
+      padding:50px 60px;
+    }
+
+    .movies h2{
+      margin-bottom:30px;
+      font-size:34px;
+    }
+
+    .movie-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:30px;
+    }
+
+    .movie-card{
+      background:#1e293b;
+      border-radius:18px;
+      overflow:hidden;
+      transition:0.3s;
+      box-shadow:0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    .movie-card:hover{
+      transform:translateY(-8px);
+    }
+
+    .movie-card img{
+      width:100%;
+      height:360px;
+      object-fit:cover;
+    }
+
+    .movie-info{
+      padding:20px;
+    }
+
+    .movie-info h3{
+      font-size:26px;
+      margin-bottom:12px;
+    }
+
+    .movie-info p{
+      color:#cbd5e1;
+      line-height:1.6;
+      margin-bottom:18px;
+    }
+
+    .btn{
+      width:100%;
+      padding:13px;
+      border:none;
+      border-radius:10px;
+      background:#ff4d6d;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#e11d48;
+    }
+
+    .popup{
+      position:fixed;
+      top:50%;
+      left:50%;
+      transform:translate(-50%, -50%);
+      width:350px;
+      background:#111827;
+      padding:30px;
+      border-radius:18px;
+      display:none;
+      z-index:1000;
+      box-shadow:0 10px 35px rgba(0,0,0,0.6);
+    }
+
+    .popup h2{
+      margin-bottom:20px;
+      text-align:center;
+    }
+
+    .popup input,
+    .popup select{
+      width:100%;
+      padding:12px;
+      border:none;
+      border-radius:10px;
+      margin-bottom:15px;
+      background:#1e293b;
+      color:white;
+    }
+
+    .overlay{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:rgba(0,0,0,0.7);
+      display:none;
+    }
+
+    .success{
+      margin-top:15px;
+      background:#14532d;
+      padding:12px;
+      border-radius:10px;
+      text-align:center;
+      display:none;
+    }
+
+    @media(max-width:768px){
+
+      .navbar,
+      .movies{
+        padding:20px;
+      }
+
+      .hero h1{
+        font-size:38px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="navbar">
+    <div class="logo">NTR Movie Tickets</div>
+    <div>Telugu Cinema Booking 🎬</div>
+  </div>
+
+  <div class="hero">
+    <h1>Book Jr NTR Movies</h1>
+    <p>Experience blockbuster Telugu movies with premium booking</p>
+  </div>
+
+  <section class="movies">
+
+    <h2>Trending Jr NTR Movies</h2>
+
+    <div class="movie-grid">
+
+      <!-- Movie 1 -->
+
+      <div class="movie-card">
+
+        <img src="https://wallpapercave.com/wp/wp8800004.jpg">
+
+        <div class="movie-info">
+
+          <h3>RRR</h3>
+
+          <p>
+            Jr NTR as Komaram Bheem in this global blockbuster action drama.
+          </p>
+
+          <button class="btn" onclick="bookMovie('RRR')">
+            Book Tickets
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- Movie 2 -->
+
+      <div class="movie-card">
+
+        <img src="https://wallpapercave.com/wp/wp8800047.jpg">
+
+        <div class="movie-info">
+
+          <h3>Devara</h3>
+
+          <p>
+            Powerful mass entertainer featuring intense action and emotions.
+          </p>
+
+          <button class="btn" onclick="bookMovie('Devara')">
+            Book Tickets
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- Movie 3 -->
+
+      <div class="movie-card">
+
+        <img src="https://wallpapercave.com/wp/wp5340670.jpg">
+
+        <div class="movie-info">
+
+          <h3>Temper</h3>
+
+          <p>
+            Stylish police action movie with powerful performance by Jr NTR.
+          </p>
+
+          <button class="btn" onclick="bookMovie('Temper')">
+            Book Tickets
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- Movie 4 -->
+
+      <div class="movie-card">
+
+        <img src="https://wallpapercave.com/wp/wp8800038.jpg">
+
+        <div class="movie-info">
+
+          <h3>Aravinda Sametha</h3>
+
+          <p>
+            Emotional action entertainer with stunning visuals and music.
+          </p>
+
+          <button class="btn" onclick="bookMovie('Aravinda Sametha')">
+            Book Tickets
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Overlay -->
+
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Popup -->
+
+  <div class="popup" id="popup">
+
+    <h2 id="movieName">Book Movie</h2>
+
+    <input type="text" id="username" placeholder="Enter Your Name">
+
+    <select id="seat">
+
+      <option>1 Seat</option>
+      <option>2 Seats</option>
+      <option>3 Seats</option>
+      <option>4 Seats</option>
+
+    </select>
+
+    <input type="date">
+
+    <button class="btn" onclick="confirmBooking()">
+      Confirm Booking
+    </button>
+
+    <div class="success" id="success">
+      Booking Successful 🎉
+    </div>
+
+  </div>
+
+  <script>
+
+    let movieSelected = "";
+
+    function bookMovie(movie){
+
+      movieSelected = movie;
+
+      document.getElementById("popup").style.display = "block";
+
+      document.getElementById("overlay").style.display = "block";
+
+      document.getElementById("movieName").innerText =
+      "Book Tickets - " + movie;
+    }
+
+    function confirmBooking(){
+
+      const user = document.getElementById("username").value;
+
+      if(user === ""){
+
+        alert("Please enter your name");
+
+        return;
+      }
+
+      document.getElementById("success").style.display = "block";
+
+      setTimeout(() => {
+
+        document.getElementById("popup").style.display = "none";
+
+        document.getElementById("overlay").style.display = "none";
+
+        document.getElementById("success").style.display = "none";
+
+      }, 2000);
+
+    }
+
+  </script>
+
+</body>
+</html>
+
